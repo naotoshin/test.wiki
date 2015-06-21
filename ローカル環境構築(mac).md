@@ -82,7 +82,6 @@
 
 * https接続用のキーペア作成
 
-
 ```
    $ sudo su - 
    # mkdir /usr/local/etc/apache2/ssl
@@ -98,20 +97,79 @@
 
 　　[tomcat-connectors-1.2.40-src.tar.gz](http://www.apache.org/dist/tomcat/tomcat-connectors/jk/tomcat-connectors-1.2.40-src.tar.gz)
 
-# cd tomcat-connectors-1.2.40-src/native/
-# ./configure CFLAGS='-arch x86_64' APXSLDFLAGS='-arch x86_64' --with-apxs=/usr/local/bin/apxs
-# make
-# make install
-# cd apache-2.0/
-# cp mod_jk.so /usr/local/Cellar/httpd22/2.2.29/libexec/
-
+```
+   # cd tomcat-connectors-1.2.40-src/native/
+   # ./configure CFLAGS='-arch x86_64' APXSLDFLAGS='-arch x86_64' --with-apxs=/usr/local/bin/apxs
+   # make
+   # make install
+   # cd apache-2.0/
+   # cp mod_jk.so /usr/local/Cellar/httpd22/2.2.29/libexec/
+```
 
 #### Tomcatのインストール／初期設定
 
+* tomcat7のダウンロード・解凍
+
+  [apache-tomcat-7.0.62.tar.gz](http://ftp.jaist.ac.jp/pub/apache/tomcat/tomcat-7/v7.0.62/bin/apache-tomcat-7.0.62.tar.gz)
+
+```
+   $ mv apache-tomcat-7.0.62 Documents/workspaces/ecareerjs/tomcat
+```
+
+設定ファイルの配置
+```
+   $ mkdir -p Documents/workspaces/ecareerjs/tomcat/shared-lib/conf
+   $ cp Documents/workspaces/ecareerjs/work/ecjs/build/properties/* Documents/workspaces/ecareerjs/tomcat/shared-lib/conf/
+```
+
 #### PostgreSQLのインストール／初期設定
+
+* postgreSQL9.0のインストール
+```
+   $ brew tap homebrew/versions
+   $ brew search postgres
+   $ brew install homebrew/versions/postgresql9
+```
+
+* バージョン確認
+```
+   $ psql --version
+```
+
 #### muleESBのインストール／初期設定
+
+* 以下よりミドルウェアをダウンロード
+
+  [https://github.com/sbhc/tools/blob/master/ecjs/](https://github.com/sbhc/tools/blob/master/ecjs/)
+
+* ダウンロードしたミドルウェアを配置
+```
+   $ mv Downloads/mule-standalone-3.2.1 Documents/workspaces/ecareerjs/mule
+```
+
+
 #### ActiveMQのインストール／初期設定
+* 以下よりミドルウェアをダウンロード
+
+  [https://github.com/sbhc/tools/blob/master/ecjs/](https://github.com/sbhc/tools/blob/master/ecjs/)
+
+* ダウンロードしたミドルウェアを配置
+```
+   $ mv Downloads/apache-activemq-5.11.1 Documents/workspaces/ecareerjs/activemq
+```
+
+
 #### Antのインストール／初期設定
+
+* 以下よりミドルウェアをダウンロード
+
+  [apache-ant-1.9.5-bin.tar.gz](http://ftp.jaist.ac.jp/pub/apache//ant/binaries/apache-ant-1.9.5-bin.tar.gz)
+
+* ダウンロードしたミドルウェアを配置
+```
+   $ mv Downloads/apache-ant-1.9.5 Documents/workspaces/ecareerjs/ant
+```
+
 
 ***
 ### 4. ビルド／デプロイ
