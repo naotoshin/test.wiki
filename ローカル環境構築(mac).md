@@ -65,11 +65,49 @@
 ```
    ※インストール完了後、上記で2.2.29となっていればインストール完了
 
-* 初期設定
+* 設定ファイルの配置
 
+  以下よりファイルを取得
+
+  [https://github.com/sbhc/tools/blob/master/ecjs/apache/](https://github.com/sbhc/tools/blob/master/ecjs/apache/)
+
+
+   取得した設定ファイルを配置
+```
+   $ cp tools/ecjs/apache/httpd.conf /usr/local/etc/apache2/2.2/
+   $ cp tools/ecjs/apache/extra/httpd-ssl.conf /usr/local/etc/apache2/2.2/extra/
+   $ cp tools/ecjs/apache/extra/httpd-vhosts.conf /usr/local/etc/apache2/2.2/extra/
+   $ cp tools/ecjs/apache/extra/workers.properties /usr/local/etc/apache2/2.2/extra/
+```
+
+* https接続用のキーペア作成
+
+
+```
+   $ sudo su - 
+   # mkdir /usr/local/etc/apache2/ssl
+   # cd /usr/local/etc/apache2/ssl
+   # ssh-keygen -f server.key
+   # openssl req -new -key server.key -out request.csr
+   # openssl x509 -req -days 365 -in request.csr -signkey server.key -out server.crt
+```
+
+* mod_jk.soの用意
+
+　　以下よりソースをDLして解凍する
+
+　　[tomcat-connectors-1.2.40-src.tar.gz](http://www.apache.org/dist/tomcat/tomcat-connectors/jk/tomcat-connectors-1.2.40-src.tar.gz)
+
+# cd tomcat-connectors-1.2.40-src/native/
+# ./configure CFLAGS='-arch x86_64' APXSLDFLAGS='-arch x86_64' --with-apxs=/usr/local/bin/apxs
+# make
+# make install
+# cd apache-2.0/
+# cp mod_jk.so /usr/local/Cellar/httpd22/2.2.29/libexec/
 
 
 #### Tomcatのインストール／初期設定
+
 #### PostgreSQLのインストール／初期設定
 #### muleESBのインストール／初期設定
 #### ActiveMQのインストール／初期設定
