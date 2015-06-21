@@ -124,6 +124,17 @@
    $ cp ~/Documents/workspaces/ecareerjs/work/ecjs/build/properties/* ~/Documents/workspaces/ecareerjs/tomcat/shared-lib/conf/
 ```
 
+設定ファイルの修正
+```
+   $ vi Documents/workspaces/ecareerjs/tomcat/conf/catalina.properties 
+   
+   ※以下の記述を修正する
+　　shared.loader=
+    ↓
+   shared.loader=${catalina.home}/shared-lib/*.jar,${catalina.home}/shared-lib/conf
+```
+
+
 #### PostgreSQLのインストール／初期設定
 
 * postgreSQL9.0のインストール
@@ -238,7 +249,34 @@
 ***
 ### 5. 各ミドルウェアの起動
 #### PostgreSQLの起動
+
+```
+   $ /usr/local/Cellar/postgresql9/9.0.22/bin/pg_ctl -D /usr/local/var/postgres -l logfile start
+```
+
 #### ActiveMQの起動
+
+```
+   $ activemq start
+```
+
 #### muleESBの起動
+
+```
+   $ mule start
+```
+
 #### Apacheの起動
+
+```
+   $ sudo su - 
+   # apachectl configtest
+   # apachectl start
+```
+
 #### Tomcatの起動
+
+```
+   $ startup.sh
+```
+
