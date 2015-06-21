@@ -7,7 +7,6 @@
 
 ***
 ### 1. 事前準備
-    [https://support.apple.com/ja-jp/HT204012](https://support.apple.com/ja-jp/HT204012)
 
 #### Homebrewのインストール
 
@@ -17,7 +16,7 @@
 
 * Command Line Tools for Xcodeのインストール
 ```
-   $ xcode-select —install
+   $ xcode-select --install
 ```
 * homebrew本体のインストール
 ```
@@ -30,6 +29,9 @@
 
 #### Java6のインストール
 　　[https://support.apple.com/kb/DL1572?locale=ja_JP&viewlocale=ja_JP](https://support.apple.com/kb/DL1572?locale=ja_JP&viewlocale=ja_JP)
+
+#### rootユーザーを有効にする
+　　[https://support.apple.com/ja-jp/HT204012](https://support.apple.com/ja-jp/HT204012)
 
 
 ***
@@ -56,6 +58,15 @@
    $ brew tap homebrew/apache
    $ brew install httpd22
 ```
+
+```
+   $ apachectl -v
+   Server version: Apache/2.2.29 (Unix)   
+```
+   ※インストール完了後、上記で2.2.29となっていればインストール完了
+
+* 初期設定
+
 
 
 #### Tomcatのインストール／初期設定
