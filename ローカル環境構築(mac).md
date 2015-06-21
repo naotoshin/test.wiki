@@ -7,6 +7,7 @@
 
 ***
 ### 1. 事前準備
+    [https://support.apple.com/ja-jp/HT204012](https://support.apple.com/ja-jp/HT204012)
 
 #### Homebrewのインストール
 
@@ -30,6 +31,7 @@
 #### Java6のインストール
 　　[https://support.apple.com/kb/DL1572?locale=ja_JP&viewlocale=ja_JP](https://support.apple.com/kb/DL1572?locale=ja_JP&viewlocale=ja_JP)
 
+
 ***
 ### 2. ソースコード取得
 #### ワークスペースの作成
@@ -45,6 +47,17 @@
 ***
 ### 3. 各ミドルウェアのインストール／初期設定
 #### Apacheのインストール／初期設定
+* インストール
+
+   YosemiteからApache2.4がインストールされているため、別途2.2をインストールする必要がある
+
+```
+   $ brew tap homebrew/dupes
+   $ brew tap homebrew/apache
+   $ brew install httpd22
+```
+
+
 #### Tomcatのインストール／初期設定
 #### PostgreSQLのインストール／初期設定
 #### muleESBのインストール／初期設定
