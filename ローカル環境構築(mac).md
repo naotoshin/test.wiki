@@ -33,6 +33,19 @@
 #### rootユーザーを有効にする
 　　[https://support.apple.com/ja-jp/HT204012](https://support.apple.com/ja-jp/HT204012)
 
+#### 環境変数の追加
+```
+   $ export JAVA_HOME=/Library/Java/Home 
+   $ export PGDATA=/usr/local/var/postgres 
+   $ export ANT_HOME=/Users/{ユーザー名}/Documents/workspaces/ecareerjs/ant 
+   $ export CATALINA_HOME=/Users/{ユーザー名}/Documents/workspaces/ecareerjs/tomcat 
+   $ export ACTIVEMQ_HOME=/Users/{ユーザー名}/Documents/workspaces/ecareerjs/activemq 
+   $ export MULE_HOME=/Users/{ユーザー名}/Documents/workspaces/ecareerjs/mule 
+   $ export PATH=$PATH:$CATALINA_HOME/bin:$ANT_HOME/bin:$ACTIVEMQ_HOME/bin:$MULE_HOME/bin
+```
+
+
+
 
 ***
 ### 2. ソースコード取得
