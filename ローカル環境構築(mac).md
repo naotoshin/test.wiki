@@ -33,17 +33,6 @@
 #### rootユーザーを有効にする
 　　[https://support.apple.com/ja-jp/HT204012](https://support.apple.com/ja-jp/HT204012)
 
-#### 環境変数の追加
-```
-   $ export JAVA_HOME=/Library/Java/Home 
-   $ export PGDATA=/usr/local/var/postgres 
-   $ export ANT_HOME=/Users/{ユーザー名}/Documents/workspaces/ecareerjs/ant 
-   $ export CATALINA_HOME=/Users/{ユーザー名}/Documents/workspaces/ecareerjs/tomcat 
-   $ export ACTIVEMQ_HOME=/Users/{ユーザー名}/Documents/workspaces/ecareerjs/activemq 
-   $ export MULE_HOME=/Users/{ユーザー名}/Documents/workspaces/ecareerjs/mule 
-   $ export PATH=$PATH:$CATALINA_HOME/bin:$ANT_HOME/bin:$ACTIVEMQ_HOME/bin:$MULE_HOME/bin
-```
-
 
 
 
@@ -140,13 +129,28 @@
 * postgreSQL9.0のインストール
 ```
    $ brew tap homebrew/versions
-   $ brew search postgres
    $ brew install homebrew/versions/postgresql9
 ```
 
 * バージョン確認
 ```
    $ psql --version
+```
+
+* DB初期設定
+```
+   $ export PGDATA=/usr/local/var/postgres 
+   $ pg_ctl initdb -o "--locale=C --encoding=UTF8"
+   $ /usr/local/Cellar/postgresql9/9.0.22/bin/pg_ctl -D /usr/local/var/postgres -l logfile start
+   $ createdb pis
+   $ psql -d pis -f Documents/workspaces/ecareerjs/work/ecjs/database/main/sql/001.create-role.sql 
+```
+
+* dunpデータを取得
+
+* dumpデータからDB構築
+```
+   $ pg_restore -d pis pis_dump
 ```
 
 #### muleESBのインストール／初期設定
@@ -187,8 +191,49 @@
 ***
 ### 4. ビルド／デプロイ
 #### 環境変数の追加
-#### ソースコードのビルド
-#### ソースコードのデプロイ
+```
+   $ export JAVA_HOME=/Library/Java/Home 
+   $ export PGDATA=/usr/local/var/postgres 
+   $ export ANT_HOME=/Users/{ユーザー名}/Documents/workspaces/ecareerjs/ant 
+   $ export CATALINA_HOME=/Users/{ユーザー名}/Documents/workspaces/ecareerjs/tomcat 
+   $ export ACTIVEMQ_HOME=/Users/{ユーザー名}/Documents/workspaces/ecareerjs/activemq 
+   $ export MULE_HOME=/Users/{ユーザー名}/Documents/workspaces/ecareerjs/mule 
+   $ export PATH=$PATH:$CATALINA_HOME/bin:$ANT_HOME/bin:$ACTIVEMQ_HOME/bin:$MULE_HOME/bin
+```
+
+#### WEBアプリのビルド／デプロイ
+* デプロイツールのダウンロード
+
+　　[https://github.com/sbhc/tools/blob/master/ecjs/deploy.zip](https://github.com/sbhc/tools/blob/master/ecjs/deploy.zip)
+
+* デプロイツールの配置／設定
+```
+   $ mv deploy Documents/workspaces/ecareerjs/work/ecjs/
+   $ vi Documents/workspaces/ecareerjs/work/ecjs/deploy/build.properties
+
+   ※以下の「{ユーザー名}」の記述を環境に合わせて修正
+   catalina.home=/Users/{ユーザー名}/Documents/workspaces/ecareerjs/tomcat
+```
+
+* デプロイ
+
+```
+   $ cd Documents/workspaces/ecareerjs/work/ecjs/deploy/
+   $ ant all_review
+```
+
+#### muleアプリのビルド／デプロイ
+
+* トランザクションメール配信系のmuleアプリをビルド／デプロイ
+```
+   $ cd ~/Documents/workspaces/ecareerjs/work/ecjs/infra-mule-mail-send/
+   $ ant all_review
+   $ cp target/deploy/infra-mule-mail-send.zip ~/Documents/workspaces/ecareerjs/mule/apps/
+
+   $ cd ~/Documents/workspaces/ecareerjs/work/ecjs/infra-mule-mail-template/
+   $ ant all_review
+   $ cp target/deploy/infra-mule-mail-template.zip ~/Documents/workspaces/ecareerjs/mule/apps/
+```
 
 ***
 ### 5. 各ミドルウェアの起動
