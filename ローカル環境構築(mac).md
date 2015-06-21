@@ -132,7 +132,7 @@
 設定ファイルの配置
 ```
    $ mkdir -p ~/Documents/workspaces/ecareerjs/tomcat/shared-lib/conf
-   $ cp ~/Documents/workspaces/ecareerjs/work/ecjs/build/properties/* Documents/workspaces/ecareerjs/tomcat/shared-lib/conf/
+   $ cp ~/Documents/workspaces/ecareerjs/work/ecjs/build/properties/* ~/Documents/workspaces/ecareerjs/tomcat/shared-lib/conf/
 ```
 
 #### PostgreSQLのインストール／初期設定
