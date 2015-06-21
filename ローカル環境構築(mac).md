@@ -33,7 +33,13 @@
 ***
 ### 2. ソースコード取得
 #### ワークスペースの作成
+```
+   $ mkdir -p /Users/{ユーザー名}/Documents/workspaces/ecareerjs/work/
+```
+
 #### Github for Macのインストール
+　　[https://mac.github.com/](https://mac.github.com/)
+
 #### ワークスペースにGithubからソースコードをclone
 
 ***
