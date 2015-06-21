@@ -280,3 +280,8 @@
    $ startup.sh
 ```
 
+* 起動確認
+
+  [http://localhost](http://localhost)
+
+  [https://localhost](https://localhost)
