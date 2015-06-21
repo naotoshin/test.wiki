@@ -126,7 +126,7 @@
   [apache-tomcat-7.0.62.tar.gz](http://ftp.jaist.ac.jp/pub/apache/tomcat/tomcat-7/v7.0.62/bin/apache-tomcat-7.0.62.tar.gz)
 
 ```
-   $ mv apache-tomcat-7.0.62 Documents/workspaces/ecareerjs/tomcat
+   $ mv apache-tomcat-7.0.62 ~/Documents/workspaces/ecareerjs/tomcat
 ```
 
 設定ファイルの配置
@@ -157,7 +157,7 @@
 
 * ダウンロードしたミドルウェアを配置
 ```
-   $ mv Downloads/mule-standalone-3.2.1 Documents/workspaces/ecareerjs/mule
+   $ mv Downloads/mule-standalone-3.2.1 ~/Documents/workspaces/ecareerjs/mule
 ```
 
 
@@ -168,7 +168,7 @@
 
 * ダウンロードしたミドルウェアを配置
 ```
-   $ mv Downloads/apache-activemq-5.11.1 Documents/workspaces/ecareerjs/activemq
+   $ mv Downloads/apache-activemq-5.11.1 ~/Documents/workspaces/ecareerjs/activemq
 ```
 
 
@@ -180,7 +180,7 @@
 
 * ダウンロードしたミドルウェアを配置
 ```
-   $ mv Downloads/apache-ant-1.9.5 Documents/workspaces/ecareerjs/ant
+   $ mv Downloads/apache-ant-1.9.5 ~/Documents/workspaces/ecareerjs/ant
 ```
 
 
